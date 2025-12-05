@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevContainers - Development in Containers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f4c4a7 0%, #d4668f 25%, #9b4d96 75%, #4a148c 100%);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            padding: 60px;
+            background: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: #6b1b66;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #1a1a1a;
+            margin: 10px 0;
+        }
+
+        ul {
+            list-style: none;
+            max-width: 800px;
+        }
+
+        li::before {
+            content: "✓ ";
+            color: #6b1b66;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #2c2c2c;
+            text-align: center;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            background: #6b1b66;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #4a148c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+            transform: none;
+            opacity: 0.6;
+        }
+
+        button:focus {
+            outline: 3px solid #6b1b66;
+            outline-offset: 2px;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.2em;
+            color: #1a1a1a;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        .diagram {
+            margin: 30px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #6b1b66;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.4em;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .step-description {
+            font-size: 1.1em;
+            color: #2c2c2c;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 2em;
+            color: #6b1b66;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 20px 0;
+            max-width: 800px;
+            text-align: left;
+            overflow-x: auto;
+        }
+
+        code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            display: block;
+            white-space: pre;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 20px 0;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #6b1b66 0%, #4a148c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .benefit-card h4 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .benefit-card p {
+            color: #ffffff;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="icon">🐳</div>
+            <h1>DevContainers</h1>
+            <p class="subtitle">Development Environments Made Simple and Consistent</p>
+        </div>
+
+        <!-- Slide 2: What are DevContainers -->
+        <div class="slide">
+            <h2>What are DevContainers?</h2>
+            <p style="max-width: 800px; text-align: center; margin: 20px 0;">DevContainers are containerized development environments that provide a consistent, reproducible setup for your projects.</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="icon">📦</div>
+                    <h4>Containerized</h4>
+                    <p>Your entire dev environment runs in a Docker container</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🔧</div>
+                    <h4>Configured</h4>
+                    <p>Pre-installed tools, extensions, and dependencies</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🔄</div>
+                    <h4>Reproducible</h4>
+                    <p>Same environment for everyone on the team</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🚀</div>
+                    <h4>Portable</h4>
+                    <p>Works on any machine with Docker and VS Code</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Why Use DevContainers -->
+        <div class="slide">
+            <h2>Why Use DevContainers?</h2>
+            <ul>
+                <li><strong>No More "Works on My Machine"</strong> - Everyone has identical environments</li>
+                <li><strong>Faster Onboarding</strong> - New developers set up in minutes, not days</li>
+                <li><strong>Isolated Environments</strong> - Different projects with different dependencies don't conflict</li>
+                <li><strong>Version Control Your Environment</strong> - Configuration lives in your repository</li>
+                <li><strong>Easy Context Switching</strong> - Switch between projects without reconfiguring</li>
+                <li><strong>Clean Host Machine</strong> - No polluting your system with project-specific tools</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: The Traditional Problem -->
+        <div class="slide">
+            <h2>The Traditional Problem</h2>
+            <div class="diagram">
+                <div class="workflow-step" style="background: #ffe6e6;">
+                    <div class="step-number" style="background: #e74c3c;">😫</div>
+                    <div class="step-content">
+                        <div class="step-title">Manual Setup</div>
+                        <div class="step-description">Install Node, Python, databases, tools...</div>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="workflow-step" style="background: #ffe6e6;">
+                    <div class="step-number" style="background: #e74c3c;">⚠️</div>
+                    <div class="step-content">
+                        <div class="step-title">Version Conflicts</div>
+                        <div class="step-description">Project A needs Node 16, Project B needs Node 20</div>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="workflow-step" style="background: #ffe6e6;">
+                    <div class="step-number" style="background: #e74c3c;">🐛</div>
+                    <div class="step-content">
+                        <div class="step-title">"Works on My Machine"</div>
+                        <div class="step-description">Different OS, different versions, different issues</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: The DevContainer Solution -->
+        <div class="slide">
+            <h2>The DevContainer Solution</h2>
+            <div class="diagram">
+                <div class="workflow-step" style="background: #e8f5e9;">
+                    <div class="step-number" style="background: #27ae60;">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Clone Repository</div>
+                        <div class="step-description">Git repository includes .devcontainer config</div>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="workflow-step" style="background: #e8f5e9;">
+                    <div class="step-number" style="background: #27ae60;">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Open in Container</div>
+                        <div class="step-description">VS Code reads config and builds environment</div>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="workflow-step" style="background: #e8f5e9;">
+                    <div class="step-number" style="background: #27ae60;">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Start Coding</div>
+                        <div class="step-description">Everything installed and ready to go! ✨</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: How It Works -->
+        <div class="slide">
+            <h2>How DevContainers Work</h2>
+            <div style="max-width: 800px;">
+                <h3>The .devcontainer Folder</h3>
+                <div class="code-block">
+                    <code>your-project/
+├── .devcontainer/
+│   ├── devcontainer.json
+│   └── Dockerfile (optional)
+├── src/
+└── README.md</code>
+                </div>
+                <p><strong>devcontainer.json</strong> - Configuration file that defines your environment</p>
+                <p><strong>Dockerfile</strong> - Custom container image (optional, can use pre-built images)</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Configuration Example -->
+        <div class="slide">
+            <h2>Simple Configuration Example</h2>
+            <div class="code-block" style="font-size: 1em;">
+                <code>{
+  "name": "My Node.js Project",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "postCreateCommand": "npm install",
+  "forwardPorts": [3000]
+}</code>
+            </div>
+            <p style="margin-top: 20px;">This configuration provides Node.js 20, installs extensions, runs npm install, and forwards port 3000!</p>
+        </div>
+
+        <!-- Slide 8: Complete Journey -->
+        <div class="slide">
+            <h2>From Clone to Running: The Complete Journey</h2>
+            <div class="diagram">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">📥 Clone Repository</div>
+                        <div class="step-description">git clone your-project.git</div>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">🔍 VS Code Detects Config</div>
+                        <div class="step-description">Finds .devcontainer/devcontainer.json</div>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">🐳 Container Builds</div>
+                        <div class="step-description">Downloads image, installs dependencies</div>
+                    </div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">✨ Ready to Code</div>
+                        <div class="step-description">Full environment running in 2-5 minutes!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Getting Started -->
+        <div class="slide">
+            <h2>Getting Started</h2>
+            <div style="max-width: 800px;">
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>Docker Desktop installed and running</li>
+                    <li>Visual Studio Code</li>
+                    <li>Dev Containers extension for VS Code</li>
+                </ul>
+                <h3 style="margin-top: 30px;">Quick Start</h3>
+                <ul>
+                    <li>Open your project in VS Code</li>
+                    <li>Press F1 and search "Dev Containers: Add Dev Container Configuration Files"</li>
+                    <li>Choose a template (Node.js, Python, etc.)</li>
+                    <li>Customize devcontainer.json</li>
+                    <li>Reopen in container!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10: Real World Use Cases -->
+        <div class="slide">
+            <h2>Real-World Use Cases</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="icon">👥</div>
+                    <h4>Team Consistency</h4>
+                    <p>Entire team uses identical environments regardless of OS</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🎓</div>
+                    <h4>Education</h4>
+                    <p>Students get working environments instantly</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🧪</div>
+                    <h4>Testing</h4>
+                    <p>Test across different language versions easily</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🔒</div>
+                    <h4>Security</h4>
+                    <p>Isolate potentially unsafe code from your system</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Best Practices -->
+        <div class="slide">
+            <h2>Best Practices</h2>
+            <ul style="max-width: 800px;">
+                <li><strong>Keep It Simple</strong> - Start with basic configuration, add complexity as needed</li>
+                <li><strong>Version Control Everything</strong> - Commit .devcontainer to your repository</li>
+                <li><strong>Document Special Requirements</strong> - Add comments in devcontainer.json</li>
+                <li><strong>Use Pre-built Images</strong> - Microsoft provides many ready-to-use base images</li>
+                <li><strong>Pin Versions</strong> - Specify exact versions for reproducibility</li>
+                <li><strong>Test New Configurations</strong> - Rebuild container after changes to verify</li>
+            </ul>
+        </div>
+
+        <!-- Slide 12: Summary -->
+        <div class="slide">
+            <h2>Summary</h2>
+            <div style="max-width: 800px; text-align: left;">
+                <h3>DevContainers provide:</h3>
+                <ul>
+                    <li>Consistent development environments for all team members</li>
+                    <li>Faster onboarding (minutes instead of hours/days)</li>
+                    <li>Isolated, clean environments per project</li>
+                    <li>Version-controlled configuration</li>
+                    <li>Easy switching between projects</li>
+                </ul>
+                <h3 style="margin-top: 30px;">Start small, iterate, and enjoy coding!</h3>
+                <p style="text-align: center; margin-top: 30px; font-size: 1.5em;">Questions? 🙋</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-number">
+        <span id="current">1</span> / <span id="total">12</span>
+    </div>
+
+    <div class="navigation">
+        <button id="prev" onclick="prevSlide()">← Previous</button>
+        <button id="next" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current').textContent = currentSlide + 1;
+            document.getElementById('prev').disabled = currentSlide === 0;
+            document.getElementById('next').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
