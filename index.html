@@ -35,6 +35,15 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                justify-content: flex-start;
+                padding-top: 40px;
+            }
         }
 
         .slide.active {
@@ -49,12 +58,26 @@
             font-weight: 700;
         }
 
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+                margin-bottom: 15px;
+            }
+        }
+
         h2 {
             font-size: 2.5em;
             color: #1a1a1a;
             margin-bottom: 30px;
             text-align: center;
             font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.6em;
+                margin-bottom: 20px;
+            }
         }
 
         h3 {
@@ -64,11 +87,25 @@
             font-weight: 600;
         }
 
+        @media (max-width: 768px) {
+            h3 {
+                font-size: 1.3em;
+                margin: 15px 0;
+            }
+        }
+
         p, li {
             font-size: 1.3em;
             line-height: 1.8;
             color: #1a1a1a;
             margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            p, li {
+                font-size: 1em;
+                line-height: 1.6;
+            }
         }
 
         ul {
@@ -89,6 +126,12 @@
             text-align: center;
         }
 
+        @media (max-width: 768px) {
+            .subtitle {
+                font-size: 1.1em;
+            }
+        }
+
         .navigation {
             position: fixed;
             bottom: 30px;
@@ -96,6 +139,15 @@
             display: flex;
             gap: 15px;
             z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .navigation {
+                bottom: 15px;
+                right: 15px;
+                left: 15px;
+                justify-content: space-between;
+            }
         }
 
         button {
@@ -111,10 +163,24 @@
             font-weight: 600;
         }
 
+        @media (max-width: 768px) {
+            button {
+                padding: 12px 20px;
+                font-size: 0.9em;
+                flex: 1;
+            }
+        }
+
         button:hover {
             background: #4a148c;
             transform: translateY(-2px);
             box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            button:hover {
+                transform: none;
+            }
         }
 
         button:disabled {
@@ -142,6 +208,15 @@
             font-weight: 600;
         }
 
+        @media (max-width: 768px) {
+            .slide-number {
+                bottom: 85px;
+                left: 15px;
+                font-size: 0.9em;
+                padding: 8px 15px;
+            }
+        }
+
         .diagram {
             margin: 30px 0;
             padding: 30px;
@@ -149,6 +224,13 @@
             border-radius: 12px;
             width: 100%;
             max-width: 900px;
+        }
+
+        @media (max-width: 768px) {
+            .diagram {
+                margin: 20px 0;
+                padding: 15px;
+            }
         }
 
         .workflow-step {
@@ -159,6 +241,15 @@
             background: white;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .workflow-step {
+                margin: 15px 0;
+                padding: 15px;
+                flex-direction: column;
+                text-align: center;
+            }
         }
 
         .step-number {
@@ -176,6 +267,16 @@
             flex-shrink: 0;
         }
 
+        @media (max-width: 768px) {
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+        }
+
         .step-content {
             flex: 1;
         }
@@ -187,9 +288,21 @@
             font-weight: 600;
         }
 
+        @media (max-width: 768px) {
+            .step-title {
+                font-size: 1.1em;
+            }
+        }
+
         .step-description {
             font-size: 1.1em;
             color: #2c2c2c;
+        }
+
+        @media (max-width: 768px) {
+            .step-description {
+                font-size: 0.95em;
+            }
         }
 
         .arrow {
@@ -213,6 +326,14 @@
             overflow-x: auto;
         }
 
+        @media (max-width: 768px) {
+            .code-block {
+                padding: 15px;
+                font-size: 0.85em;
+                margin: 15px 0;
+            }
+        }
+
         code {
             background: #2c3e50;
             color: #ecf0f1;
@@ -221,12 +342,26 @@
             white-space: pre;
         }
 
+        @media (max-width: 768px) {
+            code {
+                font-size: 0.9em;
+            }
+        }
+
         .benefits-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
             max-width: 900px;
             margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin: 15px 0;
+            }
         }
 
         .benefit-card {
@@ -243,10 +378,22 @@
             font-weight: 600;
         }
 
+        @media (max-width: 768px) {
+            .benefit-card h4 {
+                font-size: 1.2em;
+            }
+        }
+
         .benefit-card p {
             color: #ffffff;
             font-size: 1.1em;
             line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .benefit-card p {
+                font-size: 0.95em;
+            }
         }
 
         .icon {
